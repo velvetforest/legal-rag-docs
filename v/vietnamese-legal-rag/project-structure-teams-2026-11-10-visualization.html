@@ -292,6 +292,14 @@ kbd{font:600 11px var(--mono);color:var(--strong);background:var(--alt);border:1
 .upd h3{display:flex;align-items:center;gap:10px;margin:0 0 8px}
 .upd-tag{font:700 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--on);background:var(--accent);box-shadow:var(--glow);border-radius:7px;padding:2px 7px}
 .upd ul{margin:0;padding-left:18px;display:grid;gap:7px;font-size:14.5px}
+.edge .edge-lead{margin:0 0 8px;font-size:14.5px}
+.edge ul li i{color:var(--accent);font-style:normal;font-weight:600}
+.edge-tbl{margin-top:12px;overflow-x:auto}
+.edge-tbl table{border-collapse:collapse;width:100%;min-width:420px;font-size:13.5px}
+.edge-tbl th,.edge-tbl td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--alt-bd)}
+.edge-tbl th{color:var(--muted);font-weight:600;font-size:12.5px}
+.edge-tbl td b{color:var(--strong)}
+.edge-note{margin:10px 0 0;font-size:13px;color:var(--muted)}
 footer{padding:40px 0 60px;color:var(--faint);font-size:13px;border-top:1px solid var(--alt-bd);margin-top:44px}
 </style>
 </head>
@@ -357,7 +365,7 @@ footer{padding:40px 0 60px;color:var(--faint);font-size:13px;border-top:1px soli
   <div class="card" style="margin-top:20px">
     <h3>Thay đổi trên develop từ 17/11 đến 05/12/2026</h3>
     <ol class="summary-list">
-      <li><div><p><b>06/12 (chờ merge)</b> · Trên <a href="https://github.com/velvetforest/vietnamese-legal-rag/tree/feature/team1-data/use-expanded-corpus">nhánh <code>feature/team1-data/use-expanded-corpus</code></a>: dùng 1.000 văn bản mở rộng ở mọi chế độ chạy (corpus gộp 1.008 văn bản, 62.958 chunk, Article Store 18.669 Điều), snapshot <code>2026-12-06-01</code>. Test Set Hybrid Recall@5 1,000 → 0,992, MRR@20 0,957 giữ nguyên.</p><small>Phần 1 và 2</small></div></li>
+      <li><div><p><b>06/12 (chờ merge)</b> · Trên <a href="https://github.com/velvetforest/vietnamese-legal-rag/tree/feature/team1-data/use-expanded-corpus">nhánh <code>feature/team1-data/use-expanded-corpus</code></a>: dùng 1.000 văn bản mở rộng ở mọi chế độ chạy (corpus gộp 1.008 văn bản, 62.958 chunk, Article Store 18.669 Điều), snapshot <code>2026-12-06-01</code> (<a href="https://github.com/velvetforest/vietnamese-legal-rag/releases/tag/index-2026-12-06-01">đã lên Release</a>). Thêm ưu tiên khi xếp hạng để sửa lỗi edge case: Test Set Hybrid Recall@5 1,000, Dev 0,906 → 0,915, edge cases 0,765 → 0,971.</p><small>Phần 1 và 2</small></div></li>
       <li><div><p><b>17/11</b> · Team 1 điền <code>effective_date</code> cho <code>tt-31-2004-tt-btc-v1</code> (2004-05-07) và thêm test Article Store (PR #67, commit <code>44d4993</code>, người commit: dungsat1). Test registry hết đỏ.</p><small>Phần 1</small></div></li>
       <li><div><p><b>20–22/11</b> · Team 1 đóng băng <b>Test Set v1 77 câu</b>, độc lập với Dev Set (commit <code>1be52f6</code>). Team 2 viết runner G5 B0 vs T0 (PR #69) và báo cáo trên Test Set (PR #74, người commit: datdooo).</p><small>Phần 3 và 6</small></div></li>
       <li><div><p><b>22–23/11</b> · Team 2 thêm hàng đợi có giới hạn cho slot AI (ADR 0004, PR #72) và giãn nhịp gọi Gemini, ghi lý do lỗi HTTP/citation (VLRA-80, PR #75; người commit: datdooo).</p><small>Phần 5</small></div></li>
@@ -516,13 +524,37 @@ footer{padding:40px 0 60px;color:var(--faint);font-size:13px;border-top:1px soli
       <li>Phải dựng lại vì Qdrant lưu <code>source_url</code> trong payload. Embedding giống hệt bản trước (sai khác 0,0); 906 điểm Luật 59/2020 và 22 điểm NĐ 288/2026 mang link mới.</li>
       <li><b>VLRA-77</b> (Test Set 77 câu: 62 có gold, 15 từ chối): Recall@5/10/20 chuẩn hóa 1.000, MRR@20 0.957; strict Recall@5 0,9274, strict MRR@20 0,6976; latency p50 136,4 ms, p95 148,58 ms. Đây là số của Hybrid, không phải BM25-only.</li>
       <li><b>Demo VLRA-82</b> (10 câu, top-5): BM25-only và Hybrid cùng Recall@5 thô 0,7857 trên 7 câu có gold (single_clause 1,000, multi_clause 0,500); Hybrid median 156,43 ms. Chạy lại trên snapshot mới: Top-5 giữ nguyên thứ tự 10/10, <code>source_url</code> khớp corpus 22/22.</li>
-      <li><b>Snapshot <code>2026-12-06-01</code> trên corpus gộp</b> (<a href="https://github.com/velvetforest/vietnamese-legal-rag/tree/feature/team1-data/use-expanded-corpus">nhánh <code>feature/team1-data/use-expanded-corpus</code></a>): 62.958 chunk, 11 file 1,09 GB, bản nén 624 MB chờ chủ fork tạo Release. 60.382 chunk mở rộng encode bfloat16 (nhanh hơn ~3,4 lần, cosine với float32 ≥ 0,99993). Hybrid p95 retrieval 254 ms → 858 ms.</li>
-      <li>Team 2/3 cần đổi <code>RAG_BM25_INDEX</code>, <code>RAG_DENSE_INDEX</code>, <code>RAG_QDRANT_PATH</code> sang <code>2026-12-04-01</code>; <code>docs/team2_rag/ai-service-handoff.md</code> vẫn ghi <code>2026-11-27-01</code>.</li>
+      <li><b>Snapshot <code>2026-12-06-01</code> trên corpus gộp</b> (<a href="https://github.com/velvetforest/vietnamese-legal-rag/tree/feature/team1-data/use-expanded-corpus">nhánh <code>feature/team1-data/use-expanded-corpus</code></a>): 62.958 chunk, 11 file 1,09 GB, bản nén 624 MB <a href="https://github.com/velvetforest/vietnamese-legal-rag/releases/tag/index-2026-12-06-01">đã phát hành trên Release</a> (sha256 khớp, tải lại vào clone sạch kiểm đạt). 60.382 chunk mở rộng encode bfloat16 (nhanh hơn ~3,4 lần, cosine với float32 ≥ 0,99993). Hybrid p95 retrieval 254 ms → 858 ms.</li>
+      <li>Sau khi PR được merge, Team 2/3 đổi <code>RAG_BM25_INDEX</code>, <code>RAG_DENSE_INDEX</code>, <code>RAG_QDRANT_PATH</code> sang <code>2026-12-06-01</code> (tài liệu bàn giao trên nhánh đã sửa sẵn).</li>
     </ul>
+  </div>
+  <div class="card upd edge">
+    <h3><span class="upd-tag">Mới</span>Lỗi edge case corpus mở rộng và cách sửa (06/12)</h3>
+    <p class="edge-lead">Sau khi gộp 1.000 văn bản, 4 câu edge case hỏi về văn bản mở rộng chỉ tìm đúng căn cứ <b>0,25</b> (Hybrid Recall@5). Đọc từng câu thì thấy câu hỏi đã nêu rõ số hiệu, Điều, Khoản nhưng hệ thống không dùng. Mỗi nguyên nhân và cách sửa:</p>
+    <ul>
+      <li><b>Dense không "đọc" được số hiệu văn bản.</b> Câu hỏi nêu đích danh "Nghị định 64/2026/NĐ-CP": BM25 xếp đúng văn bản hạng 1, Dense xếp hạng 96, trộn RRF thì bị đẩy xuống. <i>Sửa:</i> nhận ra số hiệu trong câu hỏi, chunk của văn bản đó được nhân điểm ×2.</li>
+      <li><b>Đúng văn bản nhưng sai Điều.</b> Hỏi "Điều 1 Thông tư 15/2026/TT-BQP" nhưng top 5 toàn Điều 7, 3, 4 của Thông tư đó; Điều 1 đứng hạng 8. <i>Sửa:</i> câu hỏi nêu "Điều Y" kèm số hiệu thì chunk đúng Điều nhân thêm ×2.</li>
+      <li><b>Đúng Điều nhưng sai Khoản.</b> Hỏi "khoản 1 Điều 217 Luật 59/2020" nhưng Khoản 2 đứng trước. <i>Sửa:</i> đúng Khoản được nêu thì nhân thêm ×2; nhận cả câu có số hiệu đứng trước chữ "Điều".</li>
+      <li><b>Một nhánh không thấy thì bị RRF dìm.</b> Điều 1 TT 27/2024 đứng hạng 2 bên BM25 nhưng Dense không tìm thấy, nên thua các chunk được cả hai nhánh chấm. Quy tắc số hiệu kéo lên hạng 6, câu này vẫn chỉ đạt 0,5; nhóm <b>không</b> tăng hệ số chỉ để ép đúng một câu (tránh học tủ).</li>
+      <li><b>Nhiễu từ 1.000 văn bản mới.</b> Văn bản lao động, kế toán, hợp tác xã chen vào top 5 câu hỏi về doanh nghiệp. <i>Sửa:</i> chunk văn bản mở rộng nhân ×0,8, corpus chính giữ ×1.</li>
+      <li><b>Số hiệu trong nguồn viết lệch.</b> Có khoảng trắng ("158/2013/ TT-BTC") và chữ Kirin trông như chữ Latin ("TT-BTС"). <i>Sửa:</i> chuẩn hóa (chữ hoa, bỏ khoảng trắng, đổi chữ Kirin) trước khi so khớp.</li>
+    </ul>
+    <div class="edge-tbl" role="region" aria-label="Kết quả trước và sau" tabindex="0">
+      <table>
+        <thead><tr><th>Hybrid trên corpus gộp</th><th>Trước (R@5 / MRR@20)</th><th>Sau</th></tr></thead>
+        <tbody>
+          <tr><td>Test Set (62 câu)</td><td>0,992 / 0,957</td><td><b>1,000 / 0,957</b></td></tr>
+          <tr><td>Dev Set (110 câu)</td><td>0,906 / 0,900</td><td><b>0,915 / 0,920</b></td></tr>
+          <tr><td>Edge cases (17 câu)</td><td>0,765 / 0,646</td><td><b>0,971 / 0,902</b></td></tr>
+          <tr><td>4 câu hỏi về văn bản mở rộng</td><td>0,250 / 0,225</td><td><b>0,875 / 0,875</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="edge-note">BM25-only (chế độ demo của Team 3) cũng tăng: Test 0,911 → 0,944, Dev 0,784 → 0,853. Code: <code>team1_data/retrieval/priors.py</code>, bật mặc định trong <code>retrieval_v2.json</code>, tắt bằng <code>RAG_RETRIEVAL_PRIORS=false</code>. <b>Giới hạn:</b> hệ số chọn trên Dev Set; chỉ có 4 câu đo phía mở rộng và chính chúng đã dùng để tìm ra lỗi, nên 0,875 chưa phải bằng chứng tổng quát. Chi tiết: <a href="https://github.com/velvetforest/vietnamese-legal-rag/blob/feature/team1-data/use-expanded-corpus/team1_data/docs_1/week13/tasks.md">week13/tasks.md mục 8</a>.</p>
   </div>
   <!--easy:p2-->
   <details class="card easy">
-    <summary><span class="easy-ic" aria-hidden="true"></span><span>Khái niệm đáng chú ý: 8 khái niệm trong phần này</span><span class="easy-hint">bấm để mở</span></summary>
+    <summary><span class="easy-ic" aria-hidden="true"></span><span>Khái niệm đáng chú ý: 9 khái niệm trong phần này</span><span class="easy-hint">bấm để mở</span></summary>
     <p class="lede2">Các khái niệm retrieval mà giảng viên hay hỏi sâu, mỗi cái gói trong 1–2 dòng.</p>
     <div class="terms">
       <div class="term"><h4>BM25 (k1 = 1,2, b = 0,75)</h4><p>Chấm điểm theo từ khóa trùng: từ hiếm được điểm cao hơn; k1 chặn việc một từ lặp nhiều lần ăn điểm mãi, b phạt chunk dài.</p></div>
@@ -532,6 +564,7 @@ footer{padding:40px 0 60px;color:var(--faint);font-size:13px;border-top:1px soli
       <div class="term"><h4>Index snapshot + manifest sha256</h4><p>Snapshot đóng gói BM25 + Dense + Qdrant của một phiên bản (vd <code>2026-12-04-01</code>). Manifest trong git ghi sha256 từng file, model revision và lệnh dựng; <code>index_snapshot_manifest.py check</code> báo khớp hay lệch.</p></div>
       <div class="term"><h4>Qdrant local dạng file</h4><p>Qdrant chạy như thư viện, lưu vào thư mục, không cần server. Đổi lại, chỉ một tiến trình được mở thư mục đó cùng lúc.</p></div>
       <div class="term"><h4>Recall@k và MRR</h4><p>Recall@5: tỉ lệ căn cứ cần có nằm trong 5 kết quả đầu. MRR: trung bình 1/hạng của kết quả đúng đầu tiên (đúng ở hạng 1 → 1, hạng 2 → 0,5).</p></div>
+      <div class="term"><h4>Ưu tiên khi xếp hạng (priors)</h4><p>Sau khi BM25/Hybrid cho danh sách ứng viên, điểm được nhân thêm theo luật đơn giản: văn bản mở rộng ×0,8; văn bản, Điều, Khoản được nêu đích danh trong câu hỏi ×2 mỗi mức. Hệ số chọn trên Dev Set, không chọn trên Test Set.</p></div>
       <div class="term"><h4>Chuẩn hóa vs strict vs thô</h4><p>Bản “chuẩn hóa” gộp các Khoản tương đương (Luật 59 ≈ VBHN 67) trước khi cắt top-k: Recall@5 = 1.000; strict không gộp: 0,9274; demo “thô” trên 10 câu: 0,7857. Ba số đo ba thứ khác nhau.</p></div>
     </div>
   </details>
@@ -1019,7 +1052,8 @@ footer{padding:40px 0 60px;color:var(--faint);font-size:13px;border-top:1px soli
   <p class="sub">Danh sách dưới đây xếp các việc còn mở theo mức ảnh hưởng đến độ tin cậy của kết quả. Danh sách cập nhật ngày 06/12/2026; các việc của bản 17/11 (điền ngày hiệu lực, Docker Compose, Test Set độc lập) đã xong.</p>
   <div class="card">
     <ol class="summary-list">
-      <li><div><p>Chủ fork velvetforest tạo GitHub Release <code>index-2026-12-06-01</code> (bản nén 624 MB, sha256 <code>7abdb7ba…0b814</code>), rồi mở PR nhánh <code>feature/team1-data/use-expanded-corpus</code> vào develop để Team 2/3 review vì mặc định runtime đổi sang corpus gộp.</p><small>Phần 1, 2, 5 và 7 · corpus mở rộng chỉ có hiệu lực khi PR được merge.</small></div></li>
+      <li><div><p>Team 2 và Team 3 review rồi merge PR nhánh <code>feature/team1-data/use-expanded-corpus</code> vào develop (Release snapshot <code>index-2026-12-06-01</code> đã có). PR đổi mặc định runtime sang corpus gộp và bật ưu tiên khi xếp hạng.</p><small>Phần 1, 2, 5 và 7 · corpus mở rộng chỉ có hiệu lực khi PR được merge.</small></div></li>
+      <li><div><p>Nhóm soạn thêm câu hỏi có đáp án nằm trong 1.000 văn bản mở rộng (và nhờ người có chuyên môn luật soát), vì hiện chỉ có 4 câu để đo phía này.</p><small>Phần 2 và 3 · để biết ưu tiên khi xếp hạng có thật sự tổng quát.</small></div></li>
       <li><div><p>Team 2 và Team 3 nên đổi <code>RAG_BM25_INDEX</code>, <code>RAG_DENSE_INDEX</code>, <code>RAG_QDRANT_PATH</code> sang snapshot <code>2026-12-04-01</code> (tài liệu bàn giao Team 2 còn ghi <code>2026-11-27-01</code>), rồi xác nhận để chủ repo đóng VLRA-82.</p><small>Phần 2 · bản cũ mang link Luật 59/2020 về trang chủ.</small></div></li>
       <li><div><p>Team 1 nên xác nhận link chính thức của VBHN 7566 bằng cách mở tay, rồi dựng snapshot mới và chạy lại <code>check_source_urls.py</code>.</p><small>Phần 1 · link duy nhất còn <code>broken</code>.</small></div></li>
       <li><div><p>Team 3 nên kiểm giữ dữ liệu qua <code>docker compose down</code>/<code>up</code> (AC-04), làm slide (AC-06) và xin xác nhận đóng VLRA-84.</p><small>Phần 7 · hai tiêu chí còn mở.</small></div></li>
