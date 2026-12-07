@@ -311,10 +311,10 @@ footer{padding:40px 0 60px;color:var(--faint);font-size:13px;border-top:1px soli
     <h1>Dự án được chia thành <span>8 phần</span>, ba team và một luồng RAG</h1>
     <p class="lead">Trang này giải thích từng phần của repo theo thứ tự dữ liệu đi qua hệ thống. Mỗi phần có cây folder đúng như trên GitHub, trong đó folder liên quan được tô sáng. Người đọc có thể bấm vào bất kỳ dòng nào trong cây để mở folder đó trên GitHub. Cuối mỗi phần, trang nêu góp ý cải thiện kèm mức ưu tiên. Mỗi mục là một trang ngang: dùng nút Next/Prev, phím ← → hoặc vuốt ngang trên điện thoại.</p>
     <div class="meta">
-      <span class="pill">develop @ <b>19f6964</b> · merge PR #83 (05/12)</span>
-      <span class="pill">cập nhật <b>06/12/2026</b></span>
+      <span class="pill">develop @ <b>e060626</b> · merge PR #89 (07/12)</span>
+      <span class="pill">cập nhật <b>07/12/2026</b></span>
       <span class="pill">bản đầu dựng ngày <b>10/11/2026</b> · develop @ <b>bd49e3e</b></span>
-      <span class="pill"><b>1.643</b> file được track</span>
+      <span class="pill"><b>1.705</b> file được track</span>
       <span class="pill">Sprint 9 đã hết hạn <b>30/11/2026</b> · hạn nội bộ tuần 13: <b>07/12</b></span>
     </div>
   </div>
@@ -363,9 +363,12 @@ footer{padding:40px 0 60px;color:var(--faint);font-size:13px;border-top:1px soli
     <div class="team" style="--tc:var(--sh)"><h4>Phần dùng chung</h4><p>Cả ba team cùng giữ <code>contracts/</code>, <code>docs/</code>, <code>tests/</code> và quy trình PR vào <code>develop</code>.</p></div>
   </div>
   <div class="card" style="margin-top:20px">
-    <h3>Thay đổi trên develop từ 17/11 đến 05/12/2026</h3>
+    <h3>Thay đổi trên develop từ 17/11 đến 07/12/2026</h3>
     <ol class="summary-list">
-      <li><div><p><b>06/12 (chờ merge)</b> · Trên <a href="https://github.com/velvetforest/vietnamese-legal-rag/tree/feature/team1-data/use-expanded-corpus">nhánh <code>feature/team1-data/use-expanded-corpus</code></a>: dùng 1.000 văn bản mở rộng ở mọi chế độ chạy (corpus gộp 1.008 văn bản, 62.958 chunk, Article Store 18.669 Điều), snapshot <code>2026-12-06-01</code> (<a href="https://github.com/velvetforest/vietnamese-legal-rag/releases/tag/index-2026-12-06-01">đã lên Release</a>). Thêm ưu tiên khi xếp hạng để sửa lỗi edge case: Test Set Hybrid Recall@5 1,000, Dev 0,906 → 0,915, edge cases 0,765 → 0,971.</p><small>Phần 1 và 2</small></div></li>
+      <li><div><p><b>06/12</b> · Team 1 đưa <b>1.000 văn bản mở rộng</b> vào mọi chế độ chạy (<a href="https://github.com/Banh-Van-Hiep/vietnamese-legal-rag/pull/84">PR #84</a>): corpus gộp 1.008 văn bản, 62.958 chunk, Article Store 18.669 Điều; thêm ưu tiên khi xếp hạng để sửa lỗi edge case; snapshot <code>2026-12-06-01</code>.</p><small>Phần 1 và 2</small></div></li>
+      <li><div><p><b>06/12</b> · Team 2/3: câu hỏi thiếu dữ kiện được <b>hỏi lại như tin nhắn thường</b> thay vì hiện như lỗi; chỉ từ chối "ngoài phạm vi" với chủ đề không liên quan doanh nghiệp, vì luật lao động nay đã có trong corpus (<a href="https://github.com/Banh-Van-Hiep/vietnamese-legal-rag/pull/85">PR #85</a>).</p><small>Phần 5 và 7</small></div></li>
+      <li><div><p><b>06/12</b> · Team 1 phát hiện <b>63 văn bản mở rộng đã hết hiệu lực toàn bộ</b> nhưng còn ghi "còn hiệu lực"; đánh dấu lại và loại 3.442 chunk khỏi index; snapshot mới <code>2026-12-06-02</code> (<a href="https://github.com/Banh-Van-Hiep/vietnamese-legal-rag/pull/86">PR #86</a>, <a href="https://github.com/Banh-Van-Hiep/vietnamese-legal-rag/pull/87">#87</a>).</p><small>Phần 1 và 2</small></div></li>
+      <li><div><p><b>07/12</b> · Team 3 cập nhật báo cáo cuối, hướng dẫn triển khai và kịch bản demo theo corpus gộp (<a href="https://github.com/Banh-Van-Hiep/vietnamese-legal-rag/pull/88">PR #88</a>, người commit: haunx). Team 2 sửa image AI thiếu registry mở rộng, khiến AI Service không khởi động sau khi bật ưu tiên (<a href="https://github.com/Banh-Van-Hiep/vietnamese-legal-rag/pull/89">PR #89</a>).</p><small>Phần 5 và 7</small></div></li>
       <li><div><p><b>17/11</b> · Team 1 điền <code>effective_date</code> cho <code>tt-31-2004-tt-btc-v1</code> (2004-05-07) và thêm test Article Store (PR #67, commit <code>44d4993</code>, người commit: dungsat1). Test registry hết đỏ.</p><small>Phần 1</small></div></li>
       <li><div><p><b>20–22/11</b> · Team 1 đóng băng <b>Test Set v1 77 câu</b>, độc lập với Dev Set (commit <code>1be52f6</code>). Team 2 viết runner G5 B0 vs T0 (PR #69) và báo cáo trên Test Set (PR #74, người commit: datdooo).</p><small>Phần 3 và 6</small></div></li>
       <li><div><p><b>22–23/11</b> · Team 2 thêm hàng đợi có giới hạn cho slot AI (ADR 0004, PR #72) và giãn nhịp gọi Gemini, ghi lý do lỗi HTTP/citation (VLRA-80, PR #75; người commit: datdooo).</p><small>Phần 5</small></div></li>
@@ -413,7 +416,7 @@ footer{padding:40px 0 60px;color:var(--faint);font-size:13px;border-top:1px soli
         <p>Mỗi văn bản đi qua ba tầng folder. Folder <code>raw/</code> giữ bản gốc tải về, folder <code>interim/</code> giữ text đã làm sạch, và folder <code>processed/</code> giữ kết quả cuối cùng. File <code>registry/documents.json</code> lưu metadata của từng văn bản như số hiệu, loại văn bản và tình trạng hiệu lực.</p>
         <p>Script <code>chunk_documents.py</code> đọc <code>interim/</code> cùng registry, cắt văn bản theo đơn vị <b>Khoản</b>, rồi ghi ra <code>processed/chunks.jsonl</code> với 2.576 chunk. Từ tuần 10 (VLRA-71), script này còn ghi thêm <code>processed/articles.jsonl</code> với 635 Điều nguyên văn cho Article Store. Trước đó, Viewer phải nối chunk lại thành Điều nên bị lặp câu dẫn ở 48 Điều và mất chú thích sửa đổi ở 46 Điều.</p>
         <p>Team 1 còn có corpus mở rộng trong <code>data/doanh-nghiep-mo-rong/</code>. Script <code>build_from_hf.py</code> tạo corpus này từ một dataset trên Hugging Face, gồm 1.000 file text trong <code>interim/</code> và file nén <code>processed/chunks.jsonl.gz</code>. Script <code>scripts/preprocess_legal_data.py</code> và <code>scripts/validate_chunks.py</code> lần lượt làm sạch dữ liệu và kiểm tra schema của chunk.</p>
-        <p><b>Từ 06/12 (trên <a href="https://github.com/velvetforest/vietnamese-legal-rag/tree/feature/team1-data/use-expanded-corpus">nhánh <code>feature/team1-data/use-expanded-corpus</code></a>, chờ merge vào develop):</b> corpus mở rộng được dùng ở mọi chế độ chạy. Script <code>scripts/build_combined_corpus.py</code> gộp hai corpus thành <code>data/corpus/processed/</code>: 1.008 văn bản, 62.958 chunk, Article Store 18.669 Điều. Đây là mặc định mới của <code>RAG_CHUNKS</code>, Viewer, image AI, Docker Compose và đánh giá.</p>
+        <p><b>Từ 06/12 (<a href="https://github.com/Banh-Van-Hiep/vietnamese-legal-rag/pull/84">PR #84</a>, đã merge):</b> corpus mở rộng được dùng ở mọi chế độ chạy. Script <code>scripts/build_combined_corpus.py</code> gộp hai corpus thành <code>data/corpus/processed/</code>: 1.008 văn bản, 62.958 chunk, Article Store 18.669 Điều. Đây là mặc định mới của <code>RAG_CHUNKS</code>, Viewer, image AI, Docker Compose và đánh giá.</p>
         <div class="who"><span class="person">velvetforest</span><span class="person">Banh-Van-Hiep</span><span class="person">dungsat1</span><span class="person">Claude<i>agent, qua PR của velvetforest</i></span></div>
       </div>
       <div class="stats">
@@ -434,7 +437,8 @@ footer{padding:40px 0 60px;color:var(--faint);font-size:13px;border-top:1px soli
       <li><b>Luật Doanh nghiệp 59/2020:</b> link vbpl.vn kiểu cũ <code>vbpq-toanvan.aspx?ItemID=142881</code> chỉ mở trang chủ. Link mới <code>vbpl.vn/van-ban/chi-tiet/luat-doanh-nghiep-so-59-2020-qh14--142881</code>; 906/2.576 chunk và 218/635 Điều đổi <code>source_url</code>, không trường nào khác đổi.</li>
       <li><b>NĐ 288/2026:</b> chuyển từ thuvienphapluat.vn (không chính thức) sang Công báo <code>congbao.chinhphu.vn</code>; 22 chunk và 8 Điều đổi link. Cả hai sửa vào develop qua <b>PR #82</b>.</li>
       <li><b><code>scripts/check_source_urls.py</code></b> (+ 6 test dùng fetch giả): chạy 04/12 được <code>ok</code> 5, <code>unverified</code> 2 (Luật 59/2020, TT 68/2025: vbpl.vn trả 403 cho máy cloud), <code>broken</code> 1 (VBHN 7566 đang mở NĐ 47/2021 gốc). Có <code>broken</code> thì script thoát với mã 1, nên gắn được vào CI.</li>
-      <li><b>Corpus mở rộng đã được đưa vào (06/12, <a href="https://github.com/velvetforest/vietnamese-legal-rag/tree/feature/team1-data/use-expanded-corpus">nhánh <code>feature/team1-data/use-expanded-corpus</code></a>, chờ merge):</b> corpus gộp 1.008 văn bản, 62.958 chunk, 18.669 Điều. Khi gộp phát hiện 6 chunk mở rộng còn <code>effective_date</code> cũ (lệch registry) và 4 Điều trùng số do phụ lục; cả hai đã sửa.</li>
+      <li><b>Corpus mở rộng đã được đưa vào (06/12, <a href="https://github.com/Banh-Van-Hiep/vietnamese-legal-rag/pull/84">PR #84</a>):</b> corpus gộp 1.008 văn bản, 62.958 chunk, 18.669 Điều. Khi gộp phát hiện 6 chunk mở rộng còn <code>effective_date</code> cũ (lệch registry) và 4 Điều trùng số do phụ lục; cả hai đã sửa.</li>
+      <li><b>Văn bản hết hiệu lực toàn bộ (06/12, <a href="https://github.com/Banh-Van-Hiep/vietnamese-legal-rag/pull/86">PR #86</a>):</b> câu "Doanh nghiệp được chậm trả lương bao lâu?" từng trích NĐ 05/2015 (đã bị NĐ 145/2020 bãi bỏ từ 01/02/2021) cạnh Bộ luật Lao động 2019. Nguyên nhân: tình trạng hiệu lực lấy nguyên từ bộ dữ liệu Hugging Face. <code>team1_data/repeals.py</code> dò điều khoản "hết hiệu lực/bãi bỏ/thay thế" trong corpus: <b>63 văn bản</b> bị bãi bỏ toàn bộ → <code>het_hieu_luc</code>, có <code>expiry_date</code>; 3.442 chunk bị loại khỏi index (Viewer vẫn mở được). Registry mở rộng: 706 còn hiệu lực, 231 hết hiệu lực một phần, 63 hết hiệu lực. Giới hạn: chỉ bắt được bãi bỏ bởi văn bản nằm trong corpus.</li>
     </ul>
   </div>
   <!--easy:p1-->
@@ -524,8 +528,8 @@ footer{padding:40px 0 60px;color:var(--faint);font-size:13px;border-top:1px soli
       <li>Phải dựng lại vì Qdrant lưu <code>source_url</code> trong payload. Embedding giống hệt bản trước (sai khác 0,0); 906 điểm Luật 59/2020 và 22 điểm NĐ 288/2026 mang link mới.</li>
       <li><b>VLRA-77</b> (Test Set 77 câu: 62 có gold, 15 từ chối): Recall@5/10/20 chuẩn hóa 1.000, MRR@20 0.957; strict Recall@5 0,9274, strict MRR@20 0,6976; latency p50 136,4 ms, p95 148,58 ms. Đây là số của Hybrid, không phải BM25-only.</li>
       <li><b>Demo VLRA-82</b> (10 câu, top-5): BM25-only và Hybrid cùng Recall@5 thô 0,7857 trên 7 câu có gold (single_clause 1,000, multi_clause 0,500); Hybrid median 156,43 ms. Chạy lại trên snapshot mới: Top-5 giữ nguyên thứ tự 10/10, <code>source_url</code> khớp corpus 22/22.</li>
-      <li><b>Snapshot <code>2026-12-06-01</code> trên corpus gộp</b> (<a href="https://github.com/velvetforest/vietnamese-legal-rag/tree/feature/team1-data/use-expanded-corpus">nhánh <code>feature/team1-data/use-expanded-corpus</code></a>): 62.958 chunk, 11 file 1,09 GB, bản nén 624 MB <a href="https://github.com/velvetforest/vietnamese-legal-rag/releases/tag/index-2026-12-06-01">đã phát hành trên Release</a> (sha256 khớp, tải lại vào clone sạch kiểm đạt). 60.382 chunk mở rộng encode bfloat16 (nhanh hơn ~3,4 lần, cosine với float32 ≥ 0,99993). Hybrid p95 retrieval 254 ms → 858 ms.</li>
-      <li>Sau khi PR được merge, Team 2/3 đổi <code>RAG_BM25_INDEX</code>, <code>RAG_DENSE_INDEX</code>, <code>RAG_QDRANT_PATH</code> sang <code>2026-12-06-01</code> (tài liệu bàn giao trên nhánh đã sửa sẵn).</li>
+      <li><b>Snapshot hiện hành <code>2026-12-06-02</code></b> (<a href="https://github.com/velvetforest/vietnamese-legal-rag/releases/tag/index-2026-12-06-02">Release</a>): index 59.516 chunk (corpus gộp trừ 3.442 chunk hết hiệu lực), vector dùng lại từ <code>2026-12-06-01</code>; 60.382 chunk mở rộng encode bfloat16 (nhanh hơn ~3,4 lần, cosine với float32 ≥ 0,99993). Số đo Dev/Test/Edge giữ nguyên so với <code>2026-12-06-01</code>, riêng Edge Hybrid MRR@20 0,902 → 0,892. Hybrid p95 retrieval khoảng 1,1 s.</li>
+      <li>Chạy Hybrid: đặt <code>RAG_BM25_INDEX</code>, <code>RAG_DENSE_INDEX</code>, <code>RAG_QDRANT_PATH</code> sang <code>2026-12-06-02</code> (tài liệu bàn giao Team 2 đã ghi sẵn). Docker Compose mặc định vẫn BM25-only, không cần snapshot.</li>
     </ul>
   </div>
   <div class="card upd edge">
@@ -550,7 +554,7 @@ footer{padding:40px 0 60px;color:var(--faint);font-size:13px;border-top:1px soli
         </tbody>
       </table>
     </div>
-    <p class="edge-note">BM25-only (chế độ demo của Team 3) cũng tăng: Test 0,911 → 0,944, Dev 0,784 → 0,853. Code: <code>team1_data/retrieval/priors.py</code>, bật mặc định trong <code>retrieval_v2.json</code>, tắt bằng <code>RAG_RETRIEVAL_PRIORS=false</code>. <b>Giới hạn:</b> hệ số chọn trên Dev Set; chỉ có 4 câu đo phía mở rộng và chính chúng đã dùng để tìm ra lỗi, nên 0,875 chưa phải bằng chứng tổng quát. Chi tiết: <a href="https://github.com/velvetforest/vietnamese-legal-rag/blob/feature/team1-data/use-expanded-corpus/team1_data/docs_1/week13/tasks.md">week13/tasks.md mục 8</a>.</p>
+    <p class="edge-note">BM25-only (chế độ demo của Team 3) cũng tăng: Test 0,911 → 0,944, Dev 0,784 → 0,853. Code: <code>team1_data/retrieval/priors.py</code>, bật mặc định trong <code>retrieval_v2.json</code>, tắt bằng <code>RAG_RETRIEVAL_PRIORS=false</code>. <b>Giới hạn:</b> hệ số chọn trên Dev Set; chỉ có 4 câu đo phía mở rộng và chính chúng đã dùng để tìm ra lỗi, nên 0,875 chưa phải bằng chứng tổng quát. Trên snapshot <code>2026-12-06-02</code> các số này giữ nguyên, riêng Edge Hybrid MRR@20 0,902 → 0,892. Chi tiết: <a href="https://github.com/Banh-Van-Hiep/vietnamese-legal-rag/blob/develop/team1_data/docs_1/week13/tasks.md">week13/tasks.md mục 8</a>.</p>
   </div>
   <!--easy:p2-->
   <details class="card easy">
@@ -767,6 +771,16 @@ footer{padding:40px 0 60px;color:var(--faint);font-size:13px;border-top:1px soli
       <li>Bàn giao báo cáo: <code>final_report_ai_rag.md</code>, 6 slide Marp (<code>slides_ai_rag.md</code>), kịch bản có/không rerank (<code>demo_rerank_script.md</code>).</li>
     </ul>
   </div>
+  <div class="card upd">
+    <h3><span class="upd-tag">Mới</span>Cập nhật 06/12 → 07/12: hỏi lại câu thiếu dữ kiện, phạm vi từ chối</h3>
+    <ul>
+      <li><b>Câu hỏi quá chung</b> ("Thủ tục thế nào?", "Phạt bao nhiêu?") được hỏi lại <i>trước</i> khi tra cứu: <code>clarification_for()</code> trong <code>pipeline.py</code> nêu cụ thể cần bổ sung gì và cho một câu ví dụ đầy đủ (<a href="https://github.com/Banh-Van-Hiep/vietnamese-legal-rag/pull/85">PR #85</a>).</li>
+      <li><b>Câu tham chiếu mơ hồ</b> ("công ty đó", "như trên") được trả lời là cần nêu lại tình huống, vì mỗi lượt chỉ tra cứu theo câu hiện tại.</li>
+      <li><b>Lời từ chối viết như trò chuyện</b> (xưng "mình", gọi "bạn"), không như thông báo lỗi; giao diện hiện như tin nhắn thường.</li>
+      <li><b>Thu hẹp "ngoài phạm vi":</b> trước đây câu về lao động, thuế bị từ chối; nay corpus đã có Bộ luật Lao động và văn bản thuế, nên chỉ từ chối khi không liên quan doanh nghiệp (hình sự, hôn nhân gia đình…).</li>
+      <li><b>Lỗi do ưu tiên khi xếp hạng (PR #84):</b> ưu tiên cần đọc registry mở rộng lúc khởi động, nhưng image AI chỉ chép <code>data/corpus/processed</code>, nên AI Service dừng ngay sau khi dựng BM25. Đã sửa ở <a href="https://github.com/Banh-Van-Hiep/vietnamese-legal-rag/pull/89">PR #89</a> (chép thêm registry vào image).</li>
+    </ul>
+  </div>
   <!--easy:p5-->
   <details class="card easy">
     <summary><span class="easy-ic" aria-hidden="true"></span><span>Khái niệm đáng chú ý: 7 khái niệm trong phần này</span><span class="easy-hint">bấm để mở</span></summary>
@@ -933,6 +947,15 @@ footer{padding:40px 0 60px;color:var(--faint);font-size:13px;border-top:1px soli
       <li>Mặc định live là <b>BM25-only</b>; timeout giữ AI 45 s &lt; Java 50 s &lt; FE 60 s. Sửa thêm lỗi nhãn ẩn làm cả trang cuộn (commit <code>2f40f45</code>).</li>
     </ul>
   </div>
+  <div class="card upd">
+    <h3><span class="upd-tag">Mới</span>Cập nhật 07/12: tài liệu Team 3 theo corpus gộp (PR #88)</h3>
+    <ul>
+      <li><code>final-project-report.md</code>: corpus 1.008 văn bản, 62.958 chunk, snapshot <code>2026-12-06-02</code>; ghi rõ VLRA-77 và G5 đo trên corpus 8 văn bản cũ.</li>
+      <li><code>deployment-guide.md</code>: AI cần khoảng 4 phút để khởi động (healthcheck chờ tới 600 s); thêm cách xử lý khi container báo "health: starting" lâu.</li>
+      <li><code>demo-script.md</code>: thay câu demo "ngoài phạm vi" (câu về sáng chế nay đã có căn cứ trong corpus) bằng câu về ly hôn; câu thiếu căn cứ hiện như tin nhắn thường.</li>
+      <li>Còn mở: chạy lại AC-01..04 trên corpus gộp, kiểm giữ dữ liệu qua <code>down</code>/<code>up</code>, slide.</li>
+    </ul>
+  </div>
   <!--easy:p7-->
   <details class="card easy">
     <summary><span class="easy-ic" aria-hidden="true"></span><span>Khái niệm đáng chú ý: 6 khái niệm trong phần này</span><span class="easy-hint">bấm để mở</span></summary>
@@ -1049,16 +1072,14 @@ footer{padding:40px 0 60px;color:var(--faint);font-size:13px;border-top:1px soli
 <!-- ================= ƯU TIÊN ================= -->
 <section class="part" id="uu-tien" >
   <div class="part-head"><span class="num">★</span><h2>Nếu chỉ làm được năm việc trong tuần tới</h2></div>
-  <p class="sub">Danh sách dưới đây xếp các việc còn mở theo mức ảnh hưởng đến độ tin cậy của kết quả. Danh sách cập nhật ngày 06/12/2026; các việc của bản 17/11 (điền ngày hiệu lực, Docker Compose, Test Set độc lập) đã xong.</p>
+  <p class="sub">Danh sách dưới đây xếp các việc còn mở theo mức ảnh hưởng đến độ tin cậy của kết quả. Danh sách cập nhật ngày 07/12/2026; đã xong từ bản trước: đưa corpus mở rộng vào hệ thống và phát hành snapshot (PR #84, #86).</p>
   <div class="card">
     <ol class="summary-list">
-      <li><div><p>Team 2 và Team 3 review rồi merge PR nhánh <code>feature/team1-data/use-expanded-corpus</code> vào develop (Release snapshot <code>index-2026-12-06-01</code> đã có). PR đổi mặc định runtime sang corpus gộp và bật ưu tiên khi xếp hạng.</p><small>Phần 1, 2, 5 và 7 · corpus mở rộng chỉ có hiệu lực khi PR được merge.</small></div></li>
-      <li><div><p>Nhóm soạn thêm câu hỏi có đáp án nằm trong 1.000 văn bản mở rộng (và nhờ người có chuyên môn luật soát), vì hiện chỉ có 4 câu để đo phía này.</p><small>Phần 2 và 3 · để biết ưu tiên khi xếp hạng có thật sự tổng quát.</small></div></li>
-      <li><div><p>Team 2 và Team 3 nên đổi <code>RAG_BM25_INDEX</code>, <code>RAG_DENSE_INDEX</code>, <code>RAG_QDRANT_PATH</code> sang snapshot <code>2026-12-04-01</code> (tài liệu bàn giao Team 2 còn ghi <code>2026-11-27-01</code>), rồi xác nhận để chủ repo đóng VLRA-82.</p><small>Phần 2 · bản cũ mang link Luật 59/2020 về trang chủ.</small></div></li>
-      <li><div><p>Team 1 nên xác nhận link chính thức của VBHN 7566 bằng cách mở tay, rồi dựng snapshot mới và chạy lại <code>check_source_urls.py</code>.</p><small>Phần 1 · link duy nhất còn <code>broken</code>.</small></div></li>
-      <li><div><p>Team 3 nên kiểm giữ dữ liệu qua <code>docker compose down</code>/<code>up</code> (AC-04), làm slide (AC-06) và xin xác nhận đóng VLRA-84.</p><small>Phần 7 · hai tiêu chí còn mở.</small></div></li>
-      <li><div><p>Team 2 nên nghiệm thu Hybrid + BGE trên snapshot gốc với CUDA, vì lượt kiểm hiện có dùng index dựng lại trên macOS.</p><small>Phần 5 · VLRA-T2-48.</small></div></li>
-      <li><div><p>Khi báo cáo, nhóm nên nói rõ Test Set còn <code>draft_needs_legal_review</code> và gold chỉ nằm ở 8 văn bản chính, nên chưa đo được lợi ích của 1.000 văn bản mở rộng (đã vào hệ thống từ 06/12).</p><small>Phần 1 và 3 · tránh hiểu nhầm Recall@5 = 1.000 hay 0,992.</small></div></li>
+      <li><div><p>Team 3 nên chạy lại Docker Compose trên corpus gộp từ máy sạch (AC-01..04): image AI từng không khởi động được (PR #89), nên cần một lượt chạy thật sau khi sửa. Kiểm luôn việc giữ dữ liệu qua <code>docker compose down</code>/<code>up</code>.</p><small>Phần 5 và 7 · trước buổi demo.</small></div></li>
+      <li><div><p>Nhóm nên soạn câu hỏi có đáp án nằm trong 1.000 văn bản mở rộng (nhờ người có chuyên môn luật soát), vì hiện chỉ có 4 câu đo phía này và Dev/Test chỉ có gold ở 8 văn bản chính.</p><small>Phần 2 và 3 · để biết corpus mở rộng và ưu tiên khi xếp hạng có thật sự giúp ích.</small></div></li>
+      <li><div><p>Team 1 nên mở tay kiểm <code>source_url</code> của văn bản mở rộng (dựng theo mẫu, chưa mở được) và link VBHN 7566 (còn <code>broken</code>).</p><small>Phần 1 · nút "Nguồn chính thức" có thể mở sai trang.</small></div></li>
+      <li><div><p>Team 3 làm slide (AC-06) và xin xác nhận đóng VLRA-84; Team 1 xin xác nhận đóng VLRA-82.</p><small>Phần 1 và 7 · hồ sơ nghiệm thu.</small></div></li>
+      <li><div><p>Khi báo cáo, nói rõ Test Set còn <code>draft_needs_legal_review</code>, VLRA-77/G5 đo trên corpus 8 văn bản, và số trên corpus gộp chỉ cho thấy không tụt chứ chưa đo được lợi ích.</p><small>Phần 1, 3 và 6 · tránh hiểu nhầm Recall@5 = 1,000.</small></div></li>
     </ol>
   </div>
 </section>
@@ -1089,7 +1110,7 @@ footer{padding:40px 0 60px;color:var(--faint);font-size:13px;border-top:1px soli
 
 <footer>
   <div class="wrap">
-    Trang được dựng lần đầu từ nhánh <code>develop</code> của <a href="https://github.com/Banh-Van-Hiep/vietnamese-legal-rag/tree/develop">Banh-Van-Hiep/vietnamese-legal-rag</a> tại commit <code>bd49e3e</code> (người commit: datdooo), ngày 10/11/2026. Trang được cập nhật ngày 17/11/2026 theo develop @ <code>5968ace</code>, và ngày 06/12/2026 theo develop @ <code>19f6964</code> (merge PR #83, 05/12). Cây folder giữ theo develop 17/11; file mới sau đó được nêu trong các ô “Mới”. Số liệu mới lấy từ <code>team1_data/docs_1/week12/tasks.md</code>, <code>week13/tasks.md</code>, <code>docs/team1_data/README.md</code>, <code>team2_rag/docs_2/week12/tasks.md</code>, <code>docs/team2_rag/install-check.md</code> và <code>team3_fullstack/docs_3/week12/tasks.md</code>. Số commit theo người được đếm bằng <code>git shortlog -sn --no-merges</code> trên từng folder. Số liệu retrieval lấy từ <code>evaluation/retrieval/runs/vlra53-aiteamvn-weights/summary.md</code>. Số liệu RAG lấy từ <code>team2_rag/docs_2/week9/tasks.md</code> mục 8 và <code>docs/team2_rag/ai_service_load_and_stability_report.md</code>. Số test là kết quả CI ngày 17/11.
+    Trang được dựng lần đầu từ nhánh <code>develop</code> của <a href="https://github.com/Banh-Van-Hiep/vietnamese-legal-rag/tree/develop">Banh-Van-Hiep/vietnamese-legal-rag</a> tại commit <code>bd49e3e</code> (người commit: datdooo), ngày 10/11/2026. Trang được cập nhật ngày 17/11/2026 theo develop @ <code>5968ace</code>, ngày 06/12/2026 theo develop @ <code>19f6964</code>, và ngày 07/12/2026 theo develop @ <code>e060626</code> (merge PR #89). Cây folder giữ theo develop 17/11; file mới sau đó được nêu trong các ô “Mới”. Số liệu mới lấy từ <code>team1_data/docs_1/week12/tasks.md</code>, <code>week13/tasks.md</code>, <code>docs/team1_data/README.md</code>, <code>team2_rag/docs_2/week12/tasks.md</code>, <code>docs/team2_rag/install-check.md</code> và <code>team3_fullstack/docs_3/week12/tasks.md</code>. Số commit theo người được đếm bằng <code>git shortlog -sn --no-merges</code> trên từng folder. Số liệu retrieval lấy từ <code>evaluation/retrieval/runs/vlra53-aiteamvn-weights/summary.md</code>. Số liệu RAG lấy từ <code>team2_rag/docs_2/week9/tasks.md</code> mục 8 và <code>docs/team2_rag/ai_service_load_and_stability_report.md</code>. Số test là kết quả CI ngày 17/11.
   </div>
 </footer>
 
@@ -1253,7 +1274,7 @@ const WF = [
   steps:[
    {t:"t1", tag:"Team 1", name:"Văn bản gốc", s2:"8 văn bản + registry", d:"Team 1 tải toàn văn 8 văn bản về doanh nghiệp từ các trang công bố của Nhà nước. File <code>registry/documents.json</code> ghi số hiệu, ngày hiệu lực, tình trạng hiệu lực và đường dẫn nguồn của từng văn bản."},
    {t:"t1", tag:"Team 1", name:"Làm sạch, tách cấu trúc", s2:"Chương → Điều → Khoản → Điểm", d:"Script <code>chunk_documents.py</code> làm sạch text mà không sửa nội dung pháp lý, rồi dựng cây Chương, Điều, Khoản, Điểm cho từng văn bản."},
-   {t:"t1", tag:"Team 1", name:"chunks.jsonl.gz", s2:"62.958 đoạn của 1.008 văn bản (từ 06/12, chờ merge), mỗi đoạn một Khoản", d:"Mỗi chunk là một Khoản kèm metadata: văn bản, Điều, Khoản, ngày hiệu lực, tình trạng hiệu lực và đường dẫn nguồn. Giai đoạn 2 tìm kiếm trên các chunk này."},
+   {t:"t1", tag:"Team 1", name:"chunks.jsonl.gz", s2:"62.958 đoạn của 1.008 văn bản (59.516 đoạn còn hiệu lực được tìm kiếm), mỗi đoạn một Khoản", d:"Mỗi chunk là một Khoản kèm metadata: văn bản, Điều, Khoản, ngày hiệu lực, tình trạng hiệu lực và đường dẫn nguồn. Giai đoạn 2 tìm kiếm trên các chunk này."},
    {t:"t1", tag:"Team 1", name:"Chỉ mục tìm kiếm", s2:"BM25 + vector trong Qdrant", sec:"p2", d:"Team 1 dựng chỉ mục BM25 và tính sẵn vector của từng chunk bằng model AITeamVN. Script <code>populate_qdrant.py</code> nạp các vector này vào Qdrant. Nhờ vậy, lúc phục vụ, hệ thống chỉ cần tính vector của câu hỏi."},
    {t:"t1", tag:"Team 1", name:"articles.jsonl", s2:"635 Điều nguyên văn", d:"Cùng lần tách đó, script ghi nguyên văn 635 Điều vào Article Store. Kho này chỉ dùng ở giai đoạn 5, khi người dùng mở một Điều từ trích dẫn."}
   ]},
