@@ -300,6 +300,41 @@ kbd{font:600 11px var(--mono);color:var(--strong);background:var(--alt);border:1
 .edge-tbl th{color:var(--muted);font-weight:600;font-size:12.5px}
 .edge-tbl td b{color:var(--strong)}
 .edge-note{margin:10px 0 0;font-size:13px;color:var(--muted)}
+/* ---------- kiến trúc tổng thể ---------- */
+.arch{margin-top:22px;padding:22px;border:1px solid var(--alt-bd);border-radius:18px;background:var(--alt)}
+.arch-row{display:flex;align-items:stretch;gap:0}
+.arch .an{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;padding:14px 14px 14px 18px;border-radius:14px;border:1px solid var(--alt-bd);background:var(--panel);color:var(--text);position:relative;text-decoration:none;transition:border-color .15s,background .15s}
+.arch a.an:hover{text-decoration:none;border-color:var(--accent);background:var(--surface)}
+.arch .an::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;border-radius:4px;background:var(--tc,var(--faint))}
+.arch .an.usr{--tc:var(--muted)} .arch .an.ext{--tc:var(--faint);border-style:dashed;background:transparent}
+.an-team,.an-up{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--tc,var(--muted))}
+.an-up{color:var(--muted)}
+.an-t{font-weight:700;font-size:16px;color:var(--strong)}
+.an-s{font-size:13px;line-height:1.45;color:var(--muted)}
+.arch .an code{align-self:flex-start;margin-top:auto;font-size:11px;white-space:nowrap;word-break:normal}
+.arch-row .an.usr{flex:.65}.arch-row .an.ext{flex:.9}
+.aa{flex:0 0 26px;position:relative}
+.aa::before{content:"";position:absolute;left:3px;right:3px;top:50%;height:2px;background:var(--muted)}
+.aa::after{content:"";position:absolute;right:1px;top:calc(50% - 5px);border-left:8px solid var(--muted);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.arch-sub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 0;padding-top:18px;border-top:1px dashed var(--alt-bd)}
+.arch-sub .wide{grid-column:1/-1}
+.arch-legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:12.5px;color:var(--muted)}
+.arch-legend i{display:inline-block;width:18px;height:8px;border-radius:4px;margin-right:6px;vertical-align:middle}
+.arch-flows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.arch-flows h3{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:15px}
+.arch-flows p{margin:0;font-size:14px;line-height:1.6}
+.fl{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--mono);color:var(--on);background:var(--accent)}
+@media (max-width:1180px){
+  .arch-row{flex-direction:column}
+  .arch-row .an.usr,.arch-row .an.ext{flex:1}
+  .aa{flex:0 0 22px}
+  .aa::before{left:50%;right:auto;top:3px;bottom:3px;width:2px;height:auto}
+  .aa::after{left:calc(50% - 6px);right:auto;top:auto;bottom:0;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--muted);border-bottom:0}
+}
+@media (max-width:860px){
+  .arch-sub,.arch-flows{grid-template-columns:minmax(0,1fr)}
+  .arch{padding:14px}
+}
 footer{padding:40px 0 60px;color:var(--faint);font-size:13px;border-top:1px solid var(--alt-bd);margin-top:44px}
 </style>
 </head>
@@ -311,10 +346,10 @@ footer{padding:40px 0 60px;color:var(--faint);font-size:13px;border-top:1px soli
     <h1>Dự án được chia thành <span>8 phần</span>, ba team và một luồng RAG</h1>
     <p class="lead">Trang này giải thích từng phần của repo theo thứ tự dữ liệu đi qua hệ thống. Mỗi phần có cây folder đúng như trên GitHub, trong đó folder liên quan được tô sáng. Người đọc có thể bấm vào bất kỳ dòng nào trong cây để mở folder đó trên GitHub. Cuối mỗi phần, trang nêu góp ý cải thiện kèm mức ưu tiên. Mỗi mục là một trang ngang: dùng nút Next/Prev, phím ← → hoặc vuốt ngang trên điện thoại.</p>
     <div class="meta">
-      <span class="pill">develop @ <b>e060626</b> · merge PR #89 (07/12)</span>
-      <span class="pill">cập nhật <b>07/12/2026</b></span>
+      <span class="pill">develop @ <b>4ca872d</b> · merge PR #90 (08/12)</span>
+      <span class="pill">cập nhật <b>08/12/2026</b></span>
       <span class="pill">bản đầu dựng ngày <b>10/11/2026</b> · develop @ <b>bd49e3e</b></span>
-      <span class="pill"><b>1.705</b> file được track</span>
+      <span class="pill"><b>1.721</b> file được track</span>
       <span class="pill">Sprint 9 đã hết hạn <b>30/11/2026</b> · hạn nội bộ tuần 13: <b>07/12</b></span>
     </div>
   </div>
@@ -322,6 +357,7 @@ footer{padding:40px 0 60px;color:var(--faint);font-size:13px;border-top:1px soli
 
 <nav class="toc" aria-label="Mục lục">
   <div class="wrap" id="toc">
+    <a href="#kien-truc">Kiến trúc</a>
     <a href="#tong-quan">Tổng quan</a>
     <a href="#p1">1 · Dữ liệu</a>
     <a href="#p2">2 · Retrieval</a>
@@ -344,6 +380,44 @@ footer{padding:40px 0 60px;color:var(--faint);font-size:13px;border-top:1px soli
 <main class="wrap deck" id="deck">
 <div class="track" id="track">
 
+<!-- ================= KIẾN TRÚC TỔNG THỂ ================= -->
+<section class="part" id="kien-truc">
+  <div class="part-head"><span class="num">◇</span><h2>Kiến trúc tổng thể: hệ thống gồm những phần nào</h2></div>
+  <p class="sub">Một câu hỏi đi từ trình duyệt qua giao diện, backend Java, AI Service, rồi tới Gemini; câu trả lời chạy ngược về và hiện dần trên màn hình. Mỗi ô ghi team phụ trách và thư mục code trong repo; bấm vào ô để mở phần giải thích chi tiết.</p>
+
+  <div class="arch">
+    <div class="arch-row">
+      <div class="an usr"><div class="an-t">Người dùng</div><div class="an-s">trình duyệt</div></div>
+      <div class="aa" aria-hidden="true"></div>
+      <a class="an" href="#p7" style="--tc:var(--t3)"><div class="an-team">Team 3</div><div class="an-t">Giao diện</div><div class="an-s">React · Nginx<br>đăng nhập, chat, mở Điều luật</div><code>team3_fullstack/frontend/</code></a>
+      <div class="aa" aria-hidden="true"></div>
+      <a class="an" href="#p7" style="--tc:var(--t3)"><div class="an-team">Team 3</div><div class="an-t">Backend</div><div class="an-s">Java · Spring Boot<br>tài khoản, hội thoại, chống gửi trùng</div><code>team3_fullstack/backend/</code></a>
+      <div class="aa" aria-hidden="true"></div>
+      <a class="an" href="#p5" style="--tc:var(--t2)"><div class="an-team">Team 2</div><div class="an-t">AI Service</div><div class="an-s">Python · FastAPI<br>hỏi lại → tìm → Gemini → kiểm trích dẫn</div><code>team2_rag/</code></a>
+      <div class="aa" aria-hidden="true"></div>
+      <div class="an ext"><div class="an-team">bên ngoài</div><div class="an-t">Gemini</div><div class="an-s">LLM viết câu trả lời<br>từ các đoạn luật được đưa vào</div></div>
+    </div>
+    <div class="arch-sub">
+      <a class="an" href="#p7" style="--tc:var(--t3)"><div class="an-up">nằm dưới Backend</div><div class="an-t">PostgreSQL</div><div class="an-s">tài khoản, lịch sử hội thoại, biên nhận từng lượt hỏi</div></a>
+      <a class="an" href="#p2" style="--tc:var(--t1)"><div class="an-up">AI Service gọi</div><div class="an-t">Retrieval</div><div class="an-s">BM25 + Dense → trộn RRF → ưu tiên (priors)</div><code>team1_data/retrieval/</code></a>
+      <a class="an" href="#p1" style="--tc:var(--t1)"><div class="an-up">AI Service gọi</div><div class="an-t">Article Store</div><div class="an-s">18.669 Điều nguyên văn, nạp sẵn trong RAM</div></a>
+      <a class="an wide" href="#p1" style="--tc:var(--t1)"><div class="an-up">Retrieval và Article Store đọc từ</div><div class="an-t">Dữ liệu luật · 1.008 văn bản</div><div class="an-s">8 văn bản lõi + 1.000 văn bản mở rộng; index snapshot <code>2026-12-06-02</code> có 59.516 đoạn (BM25 + vector Qdrant); văn bản hết hiệu lực không dùng làm căn cứ.</div><code>data/corpus/processed/</code></a>
+    </div>
+    <div class="arch-legend">
+      <span><i style="background:var(--t1)"></i>Team 1 · Dữ liệu &amp; tìm kiếm</span>
+      <span><i style="background:var(--t2)"></i>Team 2 · RAG &amp; LLM</span>
+      <span><i style="background:var(--t3)"></i>Team 3 · Fullstack</span>
+      <span><i style="background:var(--faint)"></i>Dịch vụ bên ngoài</span>
+    </div>
+  </div>
+
+  <div class="arch-flows">
+    <div class="card"><h3><span class="fl">1</span>Hỏi đáp</h3><p>Sau khi đăng nhập, người dùng gửi câu hỏi. Backend kiểm tra phiên đăng nhập và mã chống gửi trùng, rồi gọi AI Service. AI Service tìm đoạn luật, đưa cho Gemini viết câu trả lời có nhãn <code>[C1]</code>, kiểm nhãn, rồi trả về. Java lưu vào PostgreSQL trước, sau đó mới phát câu trả lời về giao diện qua SSE (chữ hiện dần).</p></div>
+    <div class="card"><h3><span class="fl">2</span>Bấm trích dẫn [C1]</h3><p>Giao diện gọi Backend, Backend gọi AI Service, AI Service đọc thẳng Article Store. Không tìm kiếm lại, không gọi LLM, nên mở được nguyên văn Điều dưới 10 ms; Điều mở ra được tô sáng đúng Khoản được trích.</p></div>
+    <div class="card"><h3><span class="fl">3</span>Giữ các phần ăn khớp</h3><p>Các team trao đổi dữ liệu theo contract chung <code>contracts/v0.1/</code>. Hạn chờ lồng nhau: AI 45 s &lt; Java 50 s &lt; giao diện 60 s, nên tầng trong luôn báo lỗi trước tầng ngoài. Cả hệ thống chạy bằng một lệnh <code>docker compose up</code> (4 service; mặc định tìm kiếm BM25-only).</p></div>
+  </div>
+</section>
+
 <!-- ================= TỔNG QUAN ================= -->
 <section class="part" id="tong-quan" >
   <div class="part-head"><span class="num">0</span><h2>Tổng quan: một câu hỏi đi qua hệ thống như thế nào</h2></div>
@@ -363,8 +437,9 @@ footer{padding:40px 0 60px;color:var(--faint);font-size:13px;border-top:1px soli
     <div class="team" style="--tc:var(--sh)"><h4>Phần dùng chung</h4><p>Cả ba team cùng giữ <code>contracts/</code>, <code>docs/</code>, <code>tests/</code> và quy trình PR vào <code>develop</code>.</p></div>
   </div>
   <div class="card" style="margin-top:20px">
-    <h3>Thay đổi trên develop từ 17/11 đến 07/12/2026</h3>
+    <h3>Thay đổi trên develop từ 17/11 đến 08/12/2026</h3>
     <ol class="summary-list">
+      <li><div><p><b>07–08/12</b> · Team 3 thêm <b>tài khoản đăng nhập</b> (email + mật khẩu, mật khẩu băm BCrypt, phiên lưu trong cookie HttpOnly) và lịch sử chat riêng theo từng tài khoản; mọi API công khai trừ đăng nhập và health đều cần phiên (<a href="https://github.com/Banh-Van-Hiep/vietnamese-legal-rag/pull/90">PR #90</a>, ADR 0006, người commit: haunx).</p><small>Phần 7 và Kiến trúc</small></div></li>
       <li><div><p><b>06/12</b> · Team 1 đưa <b>1.000 văn bản mở rộng</b> vào mọi chế độ chạy (<a href="https://github.com/Banh-Van-Hiep/vietnamese-legal-rag/pull/84">PR #84</a>): corpus gộp 1.008 văn bản, 62.958 chunk, Article Store 18.669 Điều; thêm ưu tiên khi xếp hạng để sửa lỗi edge case; snapshot <code>2026-12-06-01</code>.</p><small>Phần 1 và 2</small></div></li>
       <li><div><p><b>06/12</b> · Team 2/3: câu hỏi thiếu dữ kiện được <b>hỏi lại như tin nhắn thường</b> thay vì hiện như lỗi; chỉ từ chối "ngoài phạm vi" với chủ đề không liên quan doanh nghiệp, vì luật lao động nay đã có trong corpus (<a href="https://github.com/Banh-Van-Hiep/vietnamese-legal-rag/pull/85">PR #85</a>).</p><small>Phần 5 và 7</small></div></li>
       <li><div><p><b>06/12</b> · Team 1 phát hiện <b>63 văn bản mở rộng đã hết hiệu lực toàn bộ</b> nhưng còn ghi "còn hiệu lực"; đánh dấu lại và loại 3.442 chunk khỏi index; snapshot mới <code>2026-12-06-02</code> (<a href="https://github.com/Banh-Van-Hiep/vietnamese-legal-rag/pull/86">PR #86</a>, <a href="https://github.com/Banh-Van-Hiep/vietnamese-legal-rag/pull/87">#87</a>).</p><small>Phần 1 và 2</small></div></li>
@@ -1110,7 +1185,7 @@ footer{padding:40px 0 60px;color:var(--faint);font-size:13px;border-top:1px soli
 
 <footer>
   <div class="wrap">
-    Trang được dựng lần đầu từ nhánh <code>develop</code> của <a href="https://github.com/Banh-Van-Hiep/vietnamese-legal-rag/tree/develop">Banh-Van-Hiep/vietnamese-legal-rag</a> tại commit <code>bd49e3e</code> (người commit: datdooo), ngày 10/11/2026. Trang được cập nhật ngày 17/11/2026 theo develop @ <code>5968ace</code>, ngày 06/12/2026 theo develop @ <code>19f6964</code>, và ngày 07/12/2026 theo develop @ <code>e060626</code> (merge PR #89). Cây folder giữ theo develop 17/11; file mới sau đó được nêu trong các ô “Mới”. Số liệu mới lấy từ <code>team1_data/docs_1/week12/tasks.md</code>, <code>week13/tasks.md</code>, <code>docs/team1_data/README.md</code>, <code>team2_rag/docs_2/week12/tasks.md</code>, <code>docs/team2_rag/install-check.md</code> và <code>team3_fullstack/docs_3/week12/tasks.md</code>. Số commit theo người được đếm bằng <code>git shortlog -sn --no-merges</code> trên từng folder. Số liệu retrieval lấy từ <code>evaluation/retrieval/runs/vlra53-aiteamvn-weights/summary.md</code>. Số liệu RAG lấy từ <code>team2_rag/docs_2/week9/tasks.md</code> mục 8 và <code>docs/team2_rag/ai_service_load_and_stability_report.md</code>. Số test là kết quả CI ngày 17/11.
+    Trang được dựng lần đầu từ nhánh <code>develop</code> của <a href="https://github.com/Banh-Van-Hiep/vietnamese-legal-rag/tree/develop">Banh-Van-Hiep/vietnamese-legal-rag</a> tại commit <code>bd49e3e</code> (người commit: datdooo), ngày 10/11/2026. Trang được cập nhật ngày 17/11/2026 theo develop @ <code>5968ace</code>, ngày 06/12/2026 theo develop @ <code>19f6964</code>, ngày 07/12/2026 theo develop @ <code>e060626</code> (merge PR #89), và ngày 08/12/2026 theo develop @ <code>4ca872d</code> (merge PR #90, thêm mục Kiến trúc tổng thể). Cây folder giữ theo develop 17/11; file mới sau đó được nêu trong các ô “Mới”. Số liệu mới lấy từ <code>team1_data/docs_1/week12/tasks.md</code>, <code>week13/tasks.md</code>, <code>docs/team1_data/README.md</code>, <code>team2_rag/docs_2/week12/tasks.md</code>, <code>docs/team2_rag/install-check.md</code> và <code>team3_fullstack/docs_3/week12/tasks.md</code>. Số commit theo người được đếm bằng <code>git shortlog -sn --no-merges</code> trên từng folder. Số liệu retrieval lấy từ <code>evaluation/retrieval/runs/vlra53-aiteamvn-weights/summary.md</code>. Số liệu RAG lấy từ <code>team2_rag/docs_2/week9/tasks.md</code> mục 8 và <code>docs/team2_rag/ai_service_load_and_stability_report.md</code>. Số test là kết quả CI ngày 17/11.
   </div>
 </footer>
 
