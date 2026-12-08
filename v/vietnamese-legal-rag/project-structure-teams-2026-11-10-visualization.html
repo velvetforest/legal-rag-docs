@@ -352,6 +352,16 @@ ol.seq li{margin-bottom:6px}
 .who1,.who2,.who3,.whoe{font-weight:700}
 .who1{color:var(--t1)} .who2{color:var(--t2)} .who3{color:var(--t3)} .whoe{color:var(--muted)}
 .seq-note{margin:10px 0 0;font-size:13px;color:var(--muted)}
+.arch-h{margin:30px 0 4px;font-size:17px;color:var(--strong)}
+.tw{overflow-x:auto}
+table.kv{width:100%;border-collapse:collapse;font-size:13.3px;line-height:1.5}
+table.kv th{text-align:left;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:0 10px 8px 0}
+table.kv td{vertical-align:top;padding:8px 10px 8px 0;border-top:1px solid var(--alt-bd)}
+table.kv td small{display:block;color:var(--muted);font-size:11.5px}
+table.kv td a{font-weight:700}
+.st{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.st.ok{background:var(--soft);color:var(--deep)} .st.mid{background:rgba(216,199,160,.18);color:var(--sh)} .st.no{background:var(--bad-soft);color:var(--bad)}
+ul.pl{margin:0;padding-left:18px;font-size:13.8px;line-height:1.55} ul.pl li{margin-bottom:6px}
 @media (max-width:1000px){
   .arch-grid{display:flex;flex-direction:column}
   .aa{height:34px}
@@ -476,6 +486,69 @@ footer{padding:40px 0 60px;color:var(--faint);font-size:13px;border-top:1px soli
       </ol>
       <p class="seq-note">Bấm trích dẫn [C1]: trình duyệt → <code>backend</code> → <code>ai</code> đọc Article Store trong RAM, không tìm kiếm lại, không gọi LLM (dưới 10 ms).</p>
     </div>
+  </div>
+
+  <h3 class="arch-h">Yêu cầu, giới hạn và đánh đổi</h3>
+  <div class="grid2">
+    <div class="card">
+      <h3>Yêu cầu chính đang ở đâu</h3>
+      <div class="tw"><table class="kv">
+        <tr><th>Yêu cầu</th><th>Đo được</th><th>Trạng thái</th></tr>
+        <tr><td><b>NFR-01</b> Recall@5 ≥ 0,85</td><td>Test Set 1,000 (Hybrid); 40 câu Dev đã rà tay 0,793</td><td><span class="st no">chưa đạt phần rà tay</span></td></tr>
+        <tr><td><b>NFR-02</b> trích dẫn đúng</td><td>100% (T0, G5 tự động, 77 câu)</td><td><span class="st ok">đạt</span> <small>ước lượng tự động</small></td></tr>
+        <tr><td><b>NFR-07</b> p95 cả luồng ≤ 45 s</td><td>19,33 s (BM25-only, kho 8 văn bản); tải 50 câu / 5 luồng trên Gemini miễn phí: p95 40,584 s trên 48/50 câu</td><td><span class="st mid">một phần</span></td></tr>
+        <tr><td><b>NFR-08</b> hạn chờ 45 &lt; 50 &lt; 60 s</td><td>có test cho chuỗi timeout và hàng đợi</td><td><span class="st ok">đạt</span></td></tr>
+        <tr><td><b>NFR-09</b> mở Điều ≤ 10 s</td><td>dưới 10 ms (đọc RAM)</td><td><span class="st ok">đạt</span></td></tr>
+      </table></div>
+    </div>
+    <div class="card">
+      <h3>Sức chứa và nút thắt</h3>
+      <ul class="pl">
+        <li><b>Mỗi lúc chỉ 1 câu được xử lý</b> (1 worker, 1 lượt chạy + 4 lượt chờ). Người thứ 6 hỏi cùng lúc nhận 503 và thử lại sau.</li>
+        <li><b>Gemini miễn phí</b> giới hạn 15 lượt/phút; pipeline tự giãn nhịp ở 12 lượt/phút.</li>
+        <li><b>Mỗi tài khoản</b> tối đa 10 câu/phút; bộ đếm nằm trong bộ nhớ backend nên backend chỉ chạy 1 bản.</li>
+        <li><b>Khởi động AI mất khoảng 4 phút</b> để dựng BM25 trong RAM cho 62.958 đoạn.</li>
+        <li><b>Muốn phục vụ nhiều người hơn:</b> cần LLM trả phí hoặc tự host (vLLM/Ollama) để tăng số lượt chạy, rồi kiểm lại chuỗi timeout; nhiều bản backend thì phải chuyển bộ đếm giới hạn ra kho dùng chung; chạy Hybrid thì cần thêm RAM cho model embedding.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Khi một phần hỏng thì sao</h3>
+      <div class="tw"><table class="kv">
+        <tr><th>Sự cố</th><th>Hệ thống làm gì</th></tr>
+        <tr><td>Gemini báo 503/429</td><td>Thử lại 1 lần sau 1,2 s nếu còn ≥ 4 s; còn ≥ 3 s thì đổi sang <code>gemini-flash-lite-latest</code>; vẫn lỗi thì giao diện báo lỗi kèm nút Thử lại.</td></tr>
+        <tr><td>Gemini quá chậm</td><td>AI dừng ở 45 s với 504 <code>LLM_TIMEOUT</code>, trước hạn Java 50 s và giao diện 60 s: báo lỗi rõ, không treo.</td></tr>
+        <tr><td>Hàng đợi đầy</td><td>503 <code>LLM_UNAVAILABLE</code> (có thể thử lại).</td></tr>
+        <tr><td>BGE lỗi hoặc quá 4 s <small>(cấu hình T0)</small></td><td>Giữ thứ tự Hybrid, đánh dấu <code>degraded=true</code>; vẫn có câu trả lời.</td></tr>
+        <tr><td>LLM gắn nhãn trích dẫn sai</td><td>502 <code>CITATION_INVALID</code>; không tự sửa nhãn, thà báo lỗi còn hơn trích sai.</td></tr>
+        <tr><td>Article Store thiếu hoặc hỏng</td><td>503 <code>RETRIEVAL_UNAVAILABLE</code>, không dựng Điều từ chunk.</td></tr>
+        <tr><td>Mất mạng giữa chừng</td><td>Biên nhận <code>clientRequestId</code>: lượt đã xong trả lại từ DB; lượt lỗi gọi lại AI bằng đúng mã cũ; không sinh tin nhắn trùng.</td></tr>
+        <tr><td>AI chưa sẵn sàng</td><td>Healthcheck: <code>backend</code> chỉ chạy khi <code>ai</code> đã sẵn sàng; <code>web</code> chờ <code>backend</code>.</td></tr>
+      </table></div>
+    </div>
+    <div class="card">
+      <h3>Bảo mật</h3>
+      <ul class="pl">
+        <li><b>Chỉ <code>web</code> mở cổng</b> (<code>127.0.0.1:8088</code>); <code>backend</code>, <code>ai</code>, <code>db</code> nằm trong mạng nội bộ Docker.</li>
+        <li><b>API key LLM</b> chỉ cấp cho container <code>ai</code>, không nằm trong image hay frontend.</li>
+        <li><b>Tài khoản:</b> mật khẩu băm BCrypt; phiên là token 256 bit trong cookie HttpOnly, SameSite=Strict; DB chỉ lưu SHA-256 của token.</li>
+        <li><b>Phân quyền dữ liệu:</b> mọi API trừ đăng nhập và health cần phiên (401); hội thoại của người khác trả 404; dùng lại mã lượt hỏi của người khác trả 409.</li>
+        <li><b>Chống lạm dụng:</b> 10 câu/phút/tài khoản, 10 lần đăng nhập sai/15 phút/email (429).</li>
+        <li><b>Chống chèn lệnh vào prompt:</b> câu hỏi và đoạn luật bọc trong thẻ riêng; thẻ giả trong câu hỏi bị vô hiệu hóa.</li>
+        <li><b>Chưa có:</b> xác minh email, quên mật khẩu (ADR 0006).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Đánh đổi chính và quyết định đã ghi (ADR)</h3>
+    <div class="tw"><table class="kv">
+      <tr><th>Quyết định</th><th>Vì sao chọn</th><th>Đổi lại phải chịu</th></tr>
+      <tr><td><a href="https://github.com/Banh-Van-Hiep/vietnamese-legal-rag/blob/develop/docs/decisions/0003-retrieval-v2-hybrid-aiteamvn.md">ADR 0003</a> · Hybrid RRF + AITeamVN <small>Accepted, cần đo lại</small></td><td>Trên Dev 110 câu: R@5 0,912, MRR@20 0,946, cao nhất; BM25 riêng chỉ 0,863.</td><td>Cần model embedding và index Qdrant; bản Docker demo vì thế chạy BM25-only cho nhẹ.</td></tr>
+      <tr><td><a href="https://github.com/Banh-Van-Hiep/vietnamese-legal-rag/blob/develop/docs/decisions/0004-single-llm-slot.md">ADR 0004</a> · 1 lượt LLM + hàng đợi 4 <small>Proposed</small></td><td>Vừa hạn mức Gemini miễn phí, không cần thêm RAM, giữ nguyên chuỗi 45 &lt; 50 &lt; 60 s.</td><td>Không tăng năng lực xử lý; Gemini chậm thì lượt cuối hàng có thể nhận 504.</td></tr>
+      <tr><td><a href="https://github.com/Banh-Van-Hiep/vietnamese-legal-rag/blob/develop/docs/decisions/0005-article-store-articles-jsonl.md">ADR 0005</a> · Article Store là file nạp vào RAM <small>Accepted</small></td><td>Nguyên văn đúng, tra p95 1,2 µs; không cần SQLite hay dịch vụ riêng phải vận hành.</td><td>Đổi dữ liệu phải sinh lại file; hiện là file nén của corpus gộp (18.669 Điều).</td></tr>
+      <tr><td><a href="https://github.com/Banh-Van-Hiep/vietnamese-legal-rag/blob/develop/docs/decisions/0006-accounts-and-sessions.md">ADR 0006</a> · Phiên phía server bằng cookie <small>Proposed</small></td><td>Đăng xuất là thu hồi được phiên; loại JWT vì token lộ thì dùng được tới khi hết hạn; loại mật khẩu chung ở Nginx vì mọi người vẫn thấy chung lịch sử.</td><td>Phải giữ bảng phiên trong DB; bộ đếm giới hạn nằm trong bộ nhớ nên backend chỉ chạy 1 bản.</td></tr>
+      <tr><td>Qdrant dạng thư mục, không dựng server <small>README Team 1</small></td><td>Bớt một service phải chạy và giám sát.</td><td>Mỗi lúc chỉ một tiến trình mở được thư mục index.</td></tr>
+    </table></div>
+    <p class="seq-note"><b>Còn thiếu: quan sát hệ thống.</b> Java gửi <code>X-Request-ID</code> sang AI và AI ghi log theo mã đó, nhưng chưa có nơi gom log, metric hay dashboard chung; báo cáo cuối kỳ xếp việc này vào hướng phát triển.</p>
   </div>
 </section>
 
